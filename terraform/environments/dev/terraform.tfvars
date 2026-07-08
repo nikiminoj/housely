@@ -1,0 +1,10 @@
+environment               = "dev"
+aws_region                = "us-east-1"
+container_image           = "YOUR_AWS_ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/housely:latest"
+container_port            = 3000
+desired_task_count        = 1
+database_instance_class   = "db.t4g.micro"
+database_allocated_storage = 20
+cache_node_type           = "cache.t4g.micro"
+cache_num_cache_nodes     = 1
+log_retention_days        = 7

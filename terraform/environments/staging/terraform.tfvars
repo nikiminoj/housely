@@ -1,0 +1,10 @@
+environment               = "staging"
+aws_region                = "us-east-1"
+container_image           = "YOUR_AWS_ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/housely:latest"
+container_port            = 3000
+desired_task_count        = 2
+database_instance_class   = "db.t4g.small"
+database_allocated_storage = 50
+cache_node_type           = "cache.t4g.small"
+cache_num_cache_nodes     = 2
+log_retention_days        = 30

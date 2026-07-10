@@ -37,6 +37,6 @@ class Api::V1::PropertiesController < Api::ApplicationController
   end
 
   def property_params
-    params.require(:property).permit(:name, :address, :city, :state, :zip, :property_type, :owner_id)
+    params.require(:property).permit(:name, :address, :city, :state, :zip_code, :property_type, :owner_id)
   end
 end

@@ -6,7 +6,11 @@ class Property < ApplicationRecord
 
   enum :property_type, { residential: 0, commercial: 1, mixed: 2 }, prefix: false
 
-  validates :name, :address, :city, :state, :zip, presence: true
+  validates :name, :address, :city, :state, :zip_code, presence: true
 
   has_many_attached :photos
+
+  def zip
+    zip_code
+  end
 end

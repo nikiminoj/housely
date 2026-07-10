@@ -3,6 +3,7 @@ class CreateProperties < ActiveRecord::Migration[8.1]
     create_table :properties, id: :uuid do |t|
       t.uuid :organization_id, null: false
       t.uuid :owner_id
+      t.string :name, null: false
       t.string :address, null: false
       t.string :city, null: false
       t.string :state, null: false

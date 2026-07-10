@@ -126,7 +126,7 @@ RSpec.describe "Api::V1::Properties", type: :request do
           address: "123 Main St",
           city: "New York",
           state: "NY",
-          zip: "10001",
+          zip_code: "10001",
           property_type: "residential"
         }
       }

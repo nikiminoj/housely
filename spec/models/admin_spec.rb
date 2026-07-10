@@ -40,8 +40,9 @@ RSpec.describe Admin, type: :model do
     end
 
     it 'can authenticate with password' do
-      admin = create(:admin, password: 'TestPassword123!')
-      expect(admin.valid_password?('TestPassword123!')).to be true
+      password = 'TestPassword123!'
+      admin = create(:admin, password: password, password_confirmation: password)
+      expect(admin.valid_password?(password)).to be true
       expect(admin.valid_password?('WrongPassword')).to be false
     end
   end

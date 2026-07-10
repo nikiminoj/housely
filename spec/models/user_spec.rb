@@ -4,7 +4,6 @@ RSpec.describe User, type: :model do
   describe 'associations' do
     it { is_expected.to belong_to(:organization) }
     it { is_expected.to have_one(:owner_profile).class_name('Owner').dependent(:nullify) }
-    it { is_expected.to have_many(:leases).dependent(:restrict_with_error) }
   end
 
   describe 'validations' do

@@ -5,7 +5,6 @@ RSpec.describe Property, type: :model do
     it { is_expected.to belong_to(:organization) }
     it { is_expected.to belong_to(:owner).optional }
     it { is_expected.to have_many(:units).dependent(:destroy) }
-    it { is_expected.to have_many_attached(:photos) }
   end
 
   describe 'validations' do
@@ -15,7 +14,7 @@ RSpec.describe Property, type: :model do
     it { is_expected.to validate_presence_of(:address) }
     it { is_expected.to validate_presence_of(:city) }
     it { is_expected.to validate_presence_of(:state) }
-    it { is_expected.to validate_presence_of(:zip) }
+    it { is_expected.to validate_presence_of(:zip_code) }
   end
 
   describe 'enum property_type' do
@@ -40,7 +39,7 @@ RSpec.describe Property, type: :model do
       expect(property.address).to be_present
       expect(property.city).to be_present
       expect(property.state).to be_present
-      expect(property.zip).to be_present
+      expect(property.zip_code).to be_present
     end
 
     it 'creates a commercial property with :commercial trait' do

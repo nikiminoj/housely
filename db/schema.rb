@@ -83,9 +83,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_08_063322) do
     t.index ["visitor_token", "started_at"], name: "index_ahoy_visits_on_visitor_token_and_started_at"
   end
 
-  create_table "jwt_denylists", force: :cascade do |t|
+  create_table "jwt_denylists", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.datetime "created_at", null: false
+    t.datetime "exp", null: false
+    t.string "jti", null: false
     t.datetime "updated_at", null: false
+    t.index ["exp"], name: "index_jwt_denylists_on_exp"
+    t.index ["jti"], name: "index_jwt_denylists_on_jti", unique: true
   end
 
   create_table "organizations", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -98,16 +102,32 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_08_063322) do
     t.index ["subdomain"], name: "index_organizations_on_subdomain", unique: true
   end
 
-  create_table "owners", force: :cascade do |t|
+  create_table "owners", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.string "property"
-    t.string "unit"
+    t.string "email"
+    t.string "name", null: false
+    t.uuid "organization_id", null: false
+    t.string "phone"
     t.datetime "updated_at", null: false
+    t.uuid "user_id"
+    t.index ["organization_id"], name: "index_owners_on_organization_id"
+    t.index ["user_id"], name: "index_owners_on_user_id"
   end
 
-  create_table "properties", force: :cascade do |t|
+  create_table "properties", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.string "address", null: false
+    t.string "city", null: false
     t.datetime "created_at", null: false
+    t.text "description"
+    t.uuid "organization_id", null: false
+    t.uuid "owner_id"
+    t.integer "property_type", default: 0, null: false
+    t.decimal "purchase_price", precision: 10, scale: 2
+    t.string "state", null: false
     t.datetime "updated_at", null: false
+    t.string "zip_code", null: false
+    t.index ["organization_id"], name: "index_properties_on_organization_id"
+    t.index ["owner_id"], name: "index_properties_on_owner_id"
   end
 
   create_table "roles", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -120,9 +140,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_08_063322) do
     t.index ["resource_type", "resource_id"], name: "index_roles_on_resource"
   end
 
-  create_table "units", force: :cascade do |t|
+  create_table "units", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.datetime "created_at", null: false
+    t.text "description"
+    t.integer "market_rent_cents", null: false
+    t.uuid "property_id", null: false
+    t.integer "status", default: 0, null: false
+    t.string "unit_number", null: false
     t.datetime "updated_at", null: false
+    t.index ["property_id", "unit_number"], name: "index_units_on_property_id_and_unit_number", unique: true
+    t.index ["property_id"], name: "index_units_on_property_id"
   end
 
   create_table "users", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -165,5 +192,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_08_063322) do
     t.index ["user_id"], name: "index_users_roles_on_user_id"
   end
 
+  add_foreign_key "owners", "organizations"
+  add_foreign_key "owners", "users"
+  add_foreign_key "properties", "organizations"
+  add_foreign_key "properties", "owners"
+  add_foreign_key "units", "properties"
   add_foreign_key "users", "organizations"
 end

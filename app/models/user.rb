@@ -17,4 +17,8 @@ class User < ApplicationRecord
   def full_name
     "#{first_name} #{last_name}"
   end
+
+  def generate_jwt
+    Warden::JWTAuth::UserEncoder.new.call(self, :user, nil).first
+  end
 end

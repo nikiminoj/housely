@@ -112,7 +112,7 @@ GEM
     crass (1.0.7)
     cssbundling-rails (1.4.3)
       railties (>= 6.0.0)
-    dalli (5.0.5)
+    dalli (5.1.0)
       logger
     database_cleaner-active_record (2.2.2)
       activerecord (>= 5.a)
@@ -478,7 +478,7 @@ DEPENDENCIES
   bundler-audit
   capybara
   cssbundling-rails
-  dalli (~> 5.0)
+  dalli (~> 5.1)
   database_cleaner-active_record (~> 2.2)
   debug
   devise (~> 5.0)

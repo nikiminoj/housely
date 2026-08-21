@@ -71,7 +71,7 @@ group :test do
   gem "database_cleaner-active_record", "~> 2.2"
 end
 
-gem "dalli", "~> 5.0"
+gem "dalli", "~> 5.1"
 gem "pundit", "~> 2.5"
 
 
